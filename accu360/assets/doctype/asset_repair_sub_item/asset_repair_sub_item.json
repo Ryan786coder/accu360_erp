@@ -1,0 +1,94 @@
+{
+ "creation": "2022-05-05 13:17:47.719562",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sub_item",
+  "item_description",
+  "column_break_3",
+  "position",
+  "column_break_new_34_column",
+  "maintenance_type",
+  "column_break_new_9_column",
+  "repair_description",
+  "section_break_new_10_section",
+  "remarks",
+  "last_checked"
+ ],
+ "fields": [
+  {
+   "fieldname": "sub_item",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sub Item Code",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "position",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Position",
+   "options": "Asset Position"
+  },
+  {
+   "fieldname": "maintenance_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Maintenance Type",
+   "options": "\nRepair\nChange"
+  },
+  {
+   "depends_on": "eval:doc.maintenance_type==\"Repair\"",
+   "fieldname": "repair_description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Repair Description"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "last_checked",
+   "fieldtype": "Date",
+   "label": "Last checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sub Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_34_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_9_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_new_10_section",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-08-08 13:26:13.373696",
+ "modified_by": "Administrator",
+ "module": "Assets",
+ "name": "Asset Repair Sub Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

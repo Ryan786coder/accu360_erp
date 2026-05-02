@@ -1,0 +1,135 @@
+{
+ "autoname": "format:{asset_name}-{#####}",
+ "creation": "2022-05-05 11:29:26.825652",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "section_break_2",
+  "asset_name",
+  "posting_date",
+  "repair_required",
+  "column_break_4",
+  "asset_description",
+  "column_break_6",
+  "item_name",
+  "column_break_7",
+  "serial_no",
+  "section_break_9",
+  "fetch_sub_item",
+  "sub_item_for_maintenance",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "asset_name",
+   "fieldtype": "Link",
+   "label": "Asset",
+   "options": "Asset"
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Data",
+   "label": "Serial No.",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.asset_description ",
+   "fieldname": "fetch_sub_item",
+   "fieldtype": "Button",
+   "label": "Fetch Sub Item"
+  },
+  {
+   "depends_on": "eval:doc.asset_description",
+   "fieldname": "sub_item_for_maintenance",
+   "fieldtype": "Table",
+   "label": "Sub Item",
+   "options": "Assets Check Up"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Assets Check Up For Maintenance",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "asset_description",
+   "fieldtype": "Data",
+   "label": "Asset Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "asset_name",
+   "fieldname": "repair_required",
+   "fieldtype": "Check",
+   "label": "Repair Required"
+  },
+  {
+   "default": "Now",
+   "depends_on": "asset_name",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2022-08-08 12:59:03.262248",
+ "modified_by": "Administrator",
+ "module": "Assets",
+ "name": "Assets Check Up For Maintenance",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

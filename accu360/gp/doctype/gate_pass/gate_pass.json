@@ -1,0 +1,549 @@
+{
+ "allow_events_in_timeline": 1,
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2022-05-09 16:49:37.622474",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "amended_from",
+  "column_break_new_1",
+  "category",
+  "column_break_new_2",
+  "gate",
+  "column_break_2",
+  "type",
+  "sub_type_1",
+  "sub_type_2",
+  "section_break_2",
+  "in",
+  "out_2",
+  "non_d_in",
+  "non_d_out",
+  "column_break_4",
+  "out",
+  "in_2",
+  "section_break_10",
+  "customer",
+  "security_check",
+  "security_check_out",
+  "item_s_out",
+  "item_s_in",
+  "emp_s_out",
+  "emp_s_in",
+  "non_in",
+  "non_out",
+  "purpose_fulfilled",
+  "additional_details",
+  "remarks",
+  "belongings",
+  "column_break_33",
+  "vehicle_registration_number",
+  "purpose",
+  "name1",
+  "number_of_persons",
+  "contact_number",
+  "employee_link",
+  "shift",
+  "column_break_35",
+  "whom_to_meet",
+  "employee_name",
+  "department",
+  "type_of_vehicle",
+  "due_date",
+  "reference_doc",
+  "sales_invoice",
+  "purchase_invoice",
+  "delivery_note",
+  "purchase_receipt_no",
+  "stock_entry_ref",
+  "asset_maintenance_log_ref",
+  "asset_repair_ref",
+  "column_break_38",
+  "destination",
+  "source",
+  "gate_status",
+  "employee",
+  "section_break_21",
+  "item_details_check_box",
+  "item_details",
+  "item_details_2",
+  "section_break_12",
+  "image",
+  "start_flag"
+ ],
+ "fields": [
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Gate Pass Category",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.category==\"Visitor Pass\" && doc.gate && doc.category || doc.category==\"Item/Asset Movement\" && doc.gate && doc.category",
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Person Name"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Visitor Pass\" && doc.gate && doc.category || doc.category==\"Item/Asset Movement\" && doc.gate && doc.category",
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Contact Number"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Visitor Pass\" && doc.gate && doc.category",
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "Meet\nCleaning\nMaintenance\nRepair\nOthers"
+  },
+  {
+   "depends_on": "eval:doc.purpose==\"Meet\" && doc.category==\"Visitor Pass\" && doc.gate && doc.category",
+   "fieldname": "whom_to_meet",
+   "fieldtype": "Link",
+   "label": "Whom To Meet",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.category==\"Visitor Pass\" && doc.gate && doc.category || doc.category==\"Item/Asset Movement\" && doc.sub_type_1!=\"Inward Returnable\" && doc.gate && doc.category",
+   "fieldname": "number_of_persons",
+   "fieldtype": "Select",
+   "label": "Number of Person",
+   "options": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30"
+  },
+  {
+   "fieldname": "in",
+   "fieldtype": "Datetime",
+   "label": "In ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "out",
+   "fieldtype": "Datetime",
+   "label": "Out",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.category==\"Visitor Pass\" && doc.gate && doc.category",
+   "fieldname": "belongings",
+   "fieldtype": "Small Text",
+   "label": "Belongings"
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "additional_details",
+   "fieldtype": "Small Text",
+   "label": "Additional Details"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category && doc.category==\"Item/Asset Movement\" && doc.type==\"Returnable\" && doc.sub_type_1==\"Inward Returnable\" ",
+   "fieldname": "security_check",
+   "fieldtype": "Check",
+   "label": "Security Check In"
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Image"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.category==\"Visitor Pass\" && doc.gate && doc.category",
+   "fieldname": "purpose_fulfilled",
+   "fieldtype": "Check",
+   "label": "Purpose Fulfilled"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Vehicle Parking\" && doc.gate && doc.category",
+   "fieldname": "vehicle_registration_number",
+   "fieldtype": "Data",
+   "label": "Vehicle Registration Number"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Vehicle Parking\" && doc.gate && doc.category",
+   "fieldname": "type_of_vehicle",
+   "fieldtype": "Select",
+   "label": "Type Of Vehicle",
+   "options": "\nBicycle\n2 Wheeler\n3 Wheeler\n4 Wheeler\nTruck\nMini Truck\nAmbulance\nSpecial Vehicle"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Item/Asset Movement\"",
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Returnable\nNon-Returnable"
+  },
+  {
+   "depends_on": "eval:doc.type==\"Returnable\" && doc.category==\"Item/Asset Movement\"",
+   "fieldname": "sub_type_1",
+   "fieldtype": "Select",
+   "label": "Sub Type",
+   "options": "Inward Returnable\nOutward Returnable"
+  },
+  {
+   "depends_on": "eval:doc.type==\"Non-Returnable\" && doc.category==\"Item/Asset Movement\"",
+   "fieldname": "sub_type_2",
+   "fieldtype": "Select",
+   "label": "Sub Type",
+   "options": "Inward Non-Returnable\nOutward Non-Returnable"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.type==\"Returnable\" && doc.category==\"Item/Asset Movement\" && doc.sub_type_1==\"Inward Returnable\" && doc.item_details_check_box || doc.type==\"Non-Returnable\" && doc.category==\"Item/Asset Movement\" && doc.sub_type_2==\"Inward Non-Returnable\" && doc.item_details_check_box",
+   "fieldname": "item_details",
+   "fieldtype": "Table",
+   "label": "Item Details",
+   "options": "Gate Pass Item 1"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Gate Pass",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.type==\"Returnable\" && doc.category==\"Item/Asset Movement\" && doc.sub_type_1==\"Inward Returnable\" && doc.gate && doc.category || doc.type==\"Non-Returnable\" && doc.category==\"Item/Asset Movement\" && doc.sub_type_2==\"Inward Non-Returnable\" && doc.gate && doc.category",
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source"
+  },
+  {
+   "depends_on": "eval:doc.type==\"Returnable\" && doc.category==\"Item/Asset Movement\" && doc.sub_type_1==\"Outward Returnable\" && doc.gate && doc.category || doc.type==\"Non-Returnable\" && doc.category==\"Item/Asset Movement\" && doc.sub_type_2==\"Outward Non-Returnable\" && doc.gate && doc.category",
+   "fieldname": "destination",
+   "fieldtype": "Data",
+   "label": "Destination"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Item/Asset Movement\" && doc.type!=\"Non-Returnable\" && doc.gate && doc.category",
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due date"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Item/Asset Movement\" && doc.sub_type_1!=\"Inward Returnable\" && doc.type==\"Returnable\" && doc.item_details_check_box || doc.category==\"Item/Asset Movement\" && doc.type==\"Non-Returnable\" && doc.sub_type_2!=\"Inward Non-Returnable\" && doc.item_details_check_box",
+   "fieldname": "item_details_2",
+   "fieldtype": "Table",
+   "label": "Item Details",
+   "options": "Gate Pass Item 2"
+  },
+  {
+   "depends_on": "eval:doc.category==\"Item/Asset Movement\" && doc.gate && doc.category",
+   "fieldname": "reference_doc",
+   "fieldtype": "Data",
+   "label": "Reference Doc"
+  },
+  {
+   "fieldname": "gate",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Gate",
+   "options": "Gate",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee Ref",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.category==\"Employee Pass\" || doc.category==\"Visitor Pass\"",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.category==\"Employee Pass\" || doc.category==\"Visitor Pass\"",
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.category==\"Employee Pass\"",
+   "fieldname": "shift",
+   "fieldtype": "Data",
+   "label": "Shift",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "gate_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Pending\nIn Process\nCompleted",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category && doc.category==\"Item/Asset Movement\" && doc.type==\"Returnable\" && doc.sub_type_1==\"Inward Returnable\" ",
+   "fieldname": "security_check_out",
+   "fieldtype": "Check",
+   "label": "Security Check Out "
+  },
+  {
+   "fieldname": "out_2",
+   "fieldtype": "Datetime",
+   "label": "Out",
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_2",
+   "fieldtype": "Datetime",
+   "label": "In",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category==\"Employee Pass\" ",
+   "fieldname": "emp_s_out",
+   "fieldtype": "Check",
+   "label": "Security Check Out"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category==\"Employee Pass\" ",
+   "fieldname": "emp_s_in",
+   "fieldtype": "Check",
+   "label": "Security Check In"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category==\"Item/Asset Movement\" && doc.type==\"Returnable\" && doc.sub_type_1==\"Outward Returnable\" ",
+   "fieldname": "item_s_out",
+   "fieldtype": "Check",
+   "label": "Security Check Out"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category==\"Item/Asset Movement\" && doc.type==\"Returnable\" && doc.sub_type_1==\"Outward Returnable\" ",
+   "fieldname": "item_s_in",
+   "fieldtype": "Check",
+   "label": "Security Check In"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category==\"Item/Asset Movement\" && doc.type==\"Non-Returnable\" && doc.sub_type_2==\"Inward Non-Returnable\" ||\ndoc.gate && doc.category==\"Visitor Pass\"",
+   "fieldname": "non_in",
+   "fieldtype": "Check",
+   "label": "Security Check In"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category==\"Item/Asset Movement\" && doc.type==\"Non-Returnable\" && doc.sub_type_2==\"Outward Non-Returnable\" ",
+   "fieldname": "non_out",
+   "fieldtype": "Check",
+   "label": "Security Check Out"
+  },
+  {
+   "fieldname": "non_d_in",
+   "fieldtype": "Datetime",
+   "label": "In",
+   "read_only": 1
+  },
+  {
+   "fieldname": "non_d_out",
+   "fieldtype": "Datetime",
+   "label": "Out",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.gate && doc.category && doc.category==\"Item/Asset Movement\"",
+   "fieldname": "item_details_check_box",
+   "fieldtype": "Check",
+   "label": "Item Details "
+  },
+  {
+   "fieldname": "start_flag",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Start Flag",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "stock_entry_ref",
+   "fieldtype": "Link",
+   "label": "Stock Entry Ref",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice Ref",
+   "options": "Purchase Invoice",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice Ref",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Delivery Note Ref",
+   "options": "Delivery Note",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "purchase_receipt_no",
+   "fieldtype": "Link",
+   "label": "Purchase Receipt Ref",
+   "options": "Purchase Receipt",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.category==\"Employee Pass\" && doc.gate && doc.category",
+   "fieldname": "employee_link",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "depends_on": "eval:doc.gate && doc.category",
+   "fieldname": "asset_maintenance_log_ref",
+   "fieldtype": "Link",
+   "label": "Asset Maintenance Log Ref",
+   "options": "Asset Maintenance Log",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1
+  },
+  {
+   "fieldname": "asset_repair_ref",
+   "fieldtype": "Link",
+   "label": "Asset Repair Ref",
+   "options": "Asset Repair",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_new_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_35",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_38",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Customer"
+  }
+ ],
+ "image_field": "image",
+ "is_submittable": 1,
+ "modified": "2023-06-05 18:00:08.686224",
+ "modified_by": "Administrator",
+ "module": "GP",
+ "name": "Gate Pass",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "gate_status,contact_number",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

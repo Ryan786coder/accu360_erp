@@ -1,0 +1,167 @@
+{
+ "creation": "2021-05-26 16:51:49.204132",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "production_item",
+  "item_name",
+  "bom_no",
+  "sales_order",
+  "pro_plan",
+  "column_break_3",
+  "qty",
+  "produced_qty",
+  "status",
+  "work_order_ref",
+  "column_break_7",
+  "wip_warehouse",
+  "fg_warehouse",
+  "scrap_warehouse",
+  "skip_transfer",
+  "from_wip_warehouse",
+  "column_break_14",
+  "add_cost",
+  "total_cost",
+  "trans_qty",
+  "planned_start_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "production_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item To Manufacture",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bom_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "BOM No",
+   "options": "BOM"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty to Manufacture"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "produced_qty",
+   "fieldtype": "Data",
+   "label": "Produced Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pro_plan",
+   "fieldtype": "Link",
+   "label": "Production Planning",
+   "options": "Production Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "wip_warehouse",
+   "fieldtype": "Link",
+   "label": "Work in Progress Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "fg_warehouse",
+   "fieldtype": "Link",
+   "label": "Target Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "scrap_warehouse",
+   "fieldtype": "Link",
+   "label": "Scrap Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "0",
+   "fieldname": "skip_transfer",
+   "fieldtype": "Check",
+   "label": "Skip Material Transfer"
+  },
+  {
+   "default": "0",
+   "depends_on": "skip_transfer",
+   "fieldname": "from_wip_warehouse",
+   "fieldtype": "Check",
+   "label": "Backflush Raw Material"
+  },
+  {
+   "fieldname": "work_order_ref",
+   "fieldtype": "Link",
+   "label": "Work Order Ref",
+   "options": "Work Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "add_cost",
+   "fieldtype": "Currency",
+   "label": "Additional Cost"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total Operating Cost"
+  },
+  {
+   "fieldname": "trans_qty",
+   "fieldtype": "Data",
+   "label": "Material Transferred",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_start_date",
+   "fieldtype": "Datetime",
+   "label": "Planned Start Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-08-18 14:13:16.559638",
+ "modified_by": "Administrator",
+ "module": "Manufacturing",
+ "name": "Multi Work Order Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

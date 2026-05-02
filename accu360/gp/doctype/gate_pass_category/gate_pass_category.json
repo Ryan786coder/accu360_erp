@@ -1,0 +1,55 @@
+{
+ "autoname": "field:gate_pass_category",
+ "creation": "2022-05-10 13:10:39.473208",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details",
+  "section_break_2",
+  "gate_pass_category",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "gate_pass_category",
+   "fieldtype": "Data",
+   "label": "Gate Pass Category",
+   "unique": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Gate Pass Category",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "primary_details",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2022-08-20 12:03:07.975956",
+ "modified_by": "Administrator",
+ "module": "GP",
+ "name": "Gate Pass Category",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

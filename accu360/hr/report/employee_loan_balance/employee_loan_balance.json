@@ -1,0 +1,31 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2021-07-27 17:50:37.180020",
+ "disable_prepared_report": 0,
+ "disabled": 1,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_dashboard_chart": 0,
+ "is_standard": "Yes",
+ "modified": "2022-11-25 15:51:50.687033",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Employee Loan Balance",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select a.employee as 'Employee Id:Link/Employee:100',\nb.employee_name as 'Employee Name:Data:150',\nmin(a.balance_amount) as 'Balance Left:Float:100' from `tabFlexible Loan` a join `tabEmployee` b on a.employee=b.name\ngroup by a.employee,b.employee_name;\n",
+ "ref_doctype": "Loan",
+ "report_name": "Employee Loan Balance",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "Employee"
+  }
+ ]
+}

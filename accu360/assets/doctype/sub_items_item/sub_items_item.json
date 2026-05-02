@@ -1,0 +1,81 @@
+{
+ "creation": "2022-04-23 14:50:50.932739",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_name",
+  "item_description",
+  "position",
+  "technical_details",
+  "model",
+  "make",
+  "capacity",
+  "drawing_details"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item"
+  },
+  {
+   "fieldname": "technical_details",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Technical Details"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Model"
+  },
+  {
+   "fieldname": "make",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Make"
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Capacity"
+  },
+  {
+   "fieldname": "drawing_details",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Drawing Details"
+  },
+  {
+   "columns": 1,
+   "fieldname": "position",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Position",
+   "options": "Asset Position"
+  },
+  {
+   "fieldname": "item_description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-05-18 11:05:11.827052",
+ "modified_by": "Administrator",
+ "module": "Assets",
+ "name": "Sub Items Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

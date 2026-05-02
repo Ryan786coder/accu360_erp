@@ -1,0 +1,183 @@
+{
+ "allow_import": 1,
+ "autoname": "format:{warehouse_name}-{zone}-{aisle}-{rack}-{self_1}-{bin}",
+ "creation": "2022-05-25 12:11:18.039377",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "setup_bin_position",
+  "warehouse",
+  "warehouse_name",
+  "zone",
+  "aisle",
+  "rack",
+  "self_1",
+  "bin",
+  "section_break_5",
+  "using_purpose",
+  "available_for_selling",
+  "available_for_replenish",
+  "available_for_storage",
+  "bin_identification",
+  "bin_location",
+  "generate_barcode",
+  "barcode_1",
+  "capacity_and_efficiency",
+  "capacitypallet",
+  "pick_efficiency",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "bin_identification",
+   "fieldtype": "Heading",
+   "label": "Bin Identification"
+  },
+  {
+   "fieldname": "bin_location",
+   "fieldtype": "Data",
+   "label": "Bin Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "using_purpose",
+   "fieldtype": "Heading",
+   "label": "Using Purpose"
+  },
+  {
+   "default": "0",
+   "fieldname": "available_for_selling",
+   "fieldtype": "Check",
+   "label": "Available for Selling"
+  },
+  {
+   "default": "0",
+   "fieldname": "available_for_replenish",
+   "fieldtype": "Check",
+   "label": "Available for Replenish"
+  },
+  {
+   "default": "0",
+   "fieldname": "available_for_storage",
+   "fieldtype": "Check",
+   "label": "Available for Storage"
+  },
+  {
+   "fieldname": "setup_bin_position",
+   "fieldtype": "Heading",
+   "label": "Setup Bin position"
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Zone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "aisle",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Aisle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rack",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rack",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bin",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Bin",
+   "reqd": 1
+  },
+  {
+   "fieldname": "capacity_and_efficiency",
+   "fieldtype": "Heading",
+   "label": "Capacity and Efficiency"
+  },
+  {
+   "fieldname": "capacitypallet",
+   "fieldtype": "Float",
+   "label": "Capacity(Pallet)"
+  },
+  {
+   "fieldname": "pick_efficiency",
+   "fieldtype": "Float",
+   "label": "Pick Efficiency"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "generate_barcode",
+   "fieldtype": "Button",
+   "label": "Generate Barcode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Bin Location",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "barcode_1",
+   "fieldtype": "Barcode",
+   "label": "Barcode"
+  },
+  {
+   "fieldname": "self_1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Self",
+   "reqd": 1
+  },
+  {
+   "fieldname": "warehouse_name",
+   "fieldtype": "Data",
+   "label": "Warehouse Name",
+   "read_only": 1
+  }
+ ],
+ "modified": "2022-05-27 12:16:25.716967",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Bin Location",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "bin_location",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "bin_location",
+ "track_changes": 1
+}

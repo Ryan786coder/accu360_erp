@@ -1,0 +1,137 @@
+{
+ "autoname": "field:loan",
+ "creation": "2022-10-18 17:27:01.906420",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details",
+  "section_break_2",
+  "posting_date",
+  "loan",
+  "column_break_3",
+  "loan_amount",
+  "paid_amount",
+  "column_break_7",
+  "pre_closure_percent",
+  "closure_charge",
+  "section_break_10",
+  "balance_left",
+  "column_break_12",
+  "closure_amount",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date"
+  },
+  {
+   "fieldname": "loan",
+   "fieldtype": "Link",
+   "label": "Loan",
+   "options": "Loan",
+   "unique": 1
+  },
+  {
+   "fieldname": "loan_amount",
+   "fieldtype": "Float",
+   "label": "Loan Amount",
+   "read_only": 1
+  },
+  {
+   "description": "Principal amount if Pre-Closure charge applicable else Total paid amount",
+   "fieldname": "paid_amount",
+   "fieldtype": "Float",
+   "label": "Paid Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pre_closure_percent",
+   "fieldtype": "Float",
+   "label": "Closure charge in %",
+   "read_only": 1
+  },
+  {
+   "description": "Eg. 2% of Outstanding amount",
+   "fieldname": "closure_charge",
+   "fieldtype": "Float",
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "balance_left",
+   "fieldtype": "Float",
+   "label": "Outstanding",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "closure_amount",
+   "fieldtype": "Float",
+   "label": "Total Closure Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Loan Closure",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "primary_details",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2022-12-03 17:44:30.845219",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Loan Closure",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

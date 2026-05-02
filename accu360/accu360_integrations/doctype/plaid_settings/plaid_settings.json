@@ -1,0 +1,94 @@
+{
+ "creation": "2018-10-25 10:02:48.656165",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "enable_european_access",
+  "automatic_sync",
+  "column_break_2",
+  "plaid_client_id",
+  "column_break_7",
+  "plaid_secret",
+  "column_break_10",
+  "plaid_env"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "0",
+   "depends_on": "enabled",
+   "fieldname": "automatic_sync",
+   "fieldtype": "Check",
+   "label": "Synchronize all accounts every hour"
+  },
+  {
+   "depends_on": "enabled",
+   "fieldname": "plaid_client_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plaid Client ID"
+  },
+  {
+   "depends_on": "enabled",
+   "fieldname": "plaid_secret",
+   "fieldtype": "Password",
+   "in_list_view": 1,
+   "label": "Plaid Secret"
+  },
+  {
+   "depends_on": "enabled",
+   "fieldname": "plaid_env",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Plaid Environment",
+   "options": "sandbox\ndevelopment\nproduction"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "enabled",
+   "fieldname": "enable_european_access",
+   "fieldtype": "Check",
+   "label": "Enable European Access"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "issingle": 1,
+ "modified": "2022-08-18 12:20:35.991612",
+ "modified_by": "Administrator",
+ "module": "Accu360 Integrations",
+ "name": "Plaid Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

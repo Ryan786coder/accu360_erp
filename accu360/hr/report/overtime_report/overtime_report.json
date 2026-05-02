@@ -1,0 +1,31 @@
+{
+ "add_total_row": 1,
+ "creation": "2021-06-10 20:31:37.598578",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2021-06-10 20:31:46.031237",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Overtime Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select name as 'Attendance ID:Link/Attendance:150',\nattendance_date as 'Date:Date:100',\nemployee_name as 'Employee Name:Data:150',\nshift as 'Shift:Data:150',\ndepartment as 'Department:Data:150',\nstatus as 'Status:Data:100',\nlate_entry as 'Late Entry:Data:100',\nearly_exit as 'Early Exit:Data:100',\ncheckin_time as 'Checkin Time:Data:200',\ncheckout_time as 'Checkout Time:Data:200',\not_hours as 'OT Duration:Data:100',\nactual_ot_hours as 'Actual OT Duration:Data:100',\ntotal_working_hours as 'Total Working Hours:Data:150'\nfrom `tabAttendance` where docstatus=1 and attendance_date >= %(from_date)s and attendance_date <= %(to_date)s\norder by attendance_date desc,employee_name asc;",
+ "ref_doctype": "Attendance",
+ "report_name": "Overtime Report",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR User"
+  },
+  {
+   "role": "HR Manager"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "creation": "2021-07-27 17:15:18.062688",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "starting_salary",
+  "column_break_new_1",
+  "maximum_salary",
+  "column_break_new_2",
+  "professional_tax"
+ ],
+ "fields": [
+  {
+   "fieldname": "starting_salary",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Starting Amount"
+  },
+  {
+   "fieldname": "maximum_salary",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Ending Amount"
+  },
+  {
+   "fieldname": "professional_tax",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Professional Tax"
+  },
+  {
+   "fieldname": "column_break_new_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_2",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-07-29 12:17:32.665548",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Professional Tax",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

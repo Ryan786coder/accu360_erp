@@ -1,0 +1,86 @@
+{
+ "creation": "2022-06-06 16:52:11.190085",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "vehicle",
+  "column_break_new_1",
+  "driver",
+  "column_break_new_2",
+  "load_in",
+  "load_in_time",
+  "column_break_new_3",
+  "load_out",
+  "load_out_time"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "load_in",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Load "
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "load_out",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Unload "
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Vehicle",
+   "options": "Vehicle"
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Driver",
+   "options": "Driver"
+  },
+  {
+   "fieldname": "load_in_time",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Load Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "load_out_time",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Unload  Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_new_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_3",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-07-22 17:40:44.922376",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Multi Trips",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

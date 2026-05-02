@@ -1,0 +1,46 @@
+{
+ "autoname": "format:{select_doc_for_series}--{####}",
+ "creation": "2021-11-26 15:48:28.187219",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "select_doc_for_series",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "select_doc_for_series",
+   "fieldtype": "Select",
+   "label": "Doctype"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Item Group Selection",
+   "options": "Item Group Naming Series Item"
+  }
+ ],
+ "modified": "2022-07-22 17:58:17.618684",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Item Group Naming Series",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Custom Script",
+  "dt": "Item",
+  "modified": "2022-08-04 12:56:37.514902",
+  "name": "Item-Client",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "script": "daffy.ui.form.on('Item', 'item_nam', function(frm){\n    daffy.call({\n         method: 'accu360.stock.doctype.item.item.get_data_custom',\n         callback: function(res){ // receive the response from the server\n            console.log(res.message.item_name);\n             var options = [];\n             (res.message || []).forEach(function(row){   // start a loop over all options in the response, or in a empty list; \n               options.push() // makes a option entry 'value' and 'label'\n             });\n             //console.log(\"Options\",options);\n             frm.fields_dict.item_name.options = options; // define de options for the field in this case (ipi_cst)\n         }\n    });\n});\n"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Script",
+  "dt": "Lead",
+  "modified": "2022-05-02 13:28:22.591211",
+  "name": "Lead-Client",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "script": "daffy.ui.form.on('Lead',  'validate',  function(frm) {\n    if(!frm.doc.longitude || !frm.doc.latitude) {\n        msgprint(\"Location not set.Please click the 'Fetch Location' button.\");\n        validated = false;\n    } \n});\n\ndaffy.ui.form.on('Lead',\"refresh\",function(frm) {\n\t   \tfrm.add_custom_button(\"Fetch Location\",function() { \n\t    function onPositionRecieved(position){\n\t        var longitude= position.coords.longitude;\n\t        var latitude= position.coords.latitude;\n\t        frm.set_value('longitude',longitude);\n\t        frm.set_value('latitude',latitude);\n\t        frm.refresh_field('longitude');\n\t        frm.refresh_field('latitude');\n\t        console.log(frm.doc.longitude);\n\t        console.log(frm.doc.latitude);\n\t        fetch('https://api.opencagedata.com/geocode/v1/json?q='+latitude+'+'+longitude+'&key=de1bf3be66b546b89645e500ec3a3a28')\n\t         .then(response => response.json())\n            .then(data => {\n                console.log(data);\n            })\n            .catch(err => console.log(err));\n\t        frm.set_df_property('my_location','options','<div class=\"mapouter\"><div class=\"gmap_canvas\"><iframe width=100% height=\"300\" id=\"gmap_canvas\" src=\"https://maps.google.com/maps?q='+latitude+','+longitude+'&t=&z=17&ie=UTF8&iwloc=&output=embed\" frameborder=\"0\" scrolling=\"no\" marginheight=\"0\" marginwidth=\"0\"></iframe><a href=\"https://yt2.org/youtube-to-mp3-ALeKk00qEW0sxByTDSpzaRvl8WxdMAeMytQ1611842368056QMMlSYKLwAsWUsAfLipqwCA2ahUKEwiikKDe5L7uAhVFCuwKHUuFBoYQ8tMDegUAQCSAQCYAQCqAQdnd3Mtd2l6\"></a><br><style>.mapouter{position:relative;text-align:right;height:300px;width:100%;}</style><style>.gmap_canvas {overflow:hidden;background:none!important;height:300px;width:100%;}</style></div></div>');\n            frm.refresh_field('my_location');\n\t    }\n\t    \n\t    function locationNotRecieved(positionError){\n\t        console.log(positionError);\n\t    }\n\t    \n\t    if(frm.doc.longitude && frm.doc.latitude){\n\t        frm.set_df_property('my_location','options','<div class=\"mapouter\"><div class=\"gmap_canvas\"><iframe width=100% height=\"300\" id=\"gmap_canvas\" src=\"https://maps.google.com/maps?q='+frm.doc.latitude+','+frm.doc.longitude+'&t=&z=17&ie=UTF8&iwloc=&output=embed\" frameborder=\"0\" scrolling=\"no\" marginheight=\"0\" marginwidth=\"0\"></iframe><a href=\"https://yt2.org/youtube-to-mp3-ALeKk00qEW0sxByTDSpzaRvl8WxdMAeMytQ1611842368056QMMlSYKLwAsWUsAfLipqwCA2ahUKEwiikKDe5L7uAhVFCuwKHUuFBoYQ8tMDegUAQCSAQCYAQCqAQdnd3Mtd2l6\"></a><br><style>.mapouter{position:relative;text-align:right;height:300px;width:100%;}</style><style>.gmap_canvas {overflow:hidden;background:none!important;height:300px;width:100%;}</style></div></div>');\n            frm.refresh_field('my_location');\n\t    } else {\n\t        if(navigator.geolocation){\n\t            navigator.geolocation.getCurrentPosition(onPositionRecieved,locationNotRecieved,{ enableHighAccuracy: true});\n\t        }\n\t    }\n    });\n  });\n\ndaffy.ui.form.on('Lead',\"refresh\",function(frm) {\n\tfrm.add_custom_button(\"Check Location\",function() {\n\t    var lati = frm.doc.latitude;\n\t    var long = frm.doc.longitude;\n\t   \tif(typeof lati !== 'undefined'|| typeof long !=='undefined'){\n\t    window.open(\"https://maps.google.com/?q=\"+lati+\",\"+long,\"_blank\");\n\t   \t}else{\n\t       msgprint(\" co-ordinates  not present  \");\n\t   }\n\t});\n});\n"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Script",
+  "dt": "Job Card",
+  "modified": "2022-05-02 13:30:37.490438",
+  "name": "Job Card-Client",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "script": "daffy.ui.form.on(\"Job Card Attachment\", \"hperlink\", (frm, cdt, cdn) => {\n  var d = locals[cdt][cdn];\n\t\tconsole.log(d.attache);\n\t\twindow.open(d.attache, \"_blank\");\n});\n\n"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Script",
+  "dt": "Stock Entry",
+  "modified": "2022-05-17 18:44:12.611164",
+  "name": "Stock Entry-Client",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "script": "daffy.ui.form.on(\"Stock Entry\", \"after_save\", function(frm) {\nif(frm.doc.stock_entry_type==\"Manufacture\") { \ndaffy.call({\n    method: 'daffy.client.get_value',\n    args: {\n        'doctype': 'BOM',\n        'filters': {'name': frm.doc.bom_no},\n        'fieldname': [\n                'item',\n                'item_name'\n            ]\n    },\n     callback: function(r) {\n            if (!r.exc) {\n                frm.set_value('item_to_manufacture',r.message.item); \n                frm.set_value('item_name',r.message.item_name); \n            }\n        }\n})\n\n}\n});\n\n\ndaffy.ui.form.on(\"Stock Entry\", \"on_submit\", function(frm) {\nif(frm.doc.stock_entry_type==\"Manufacture\") { \n\nfor(let i=0;i<frm.doc.fg_completed_qty;i++){\ndaffy.call({\n    method: 'daffy.client.insert',\n    args: {\n        doc: {doctype: 'Serial No Mapping',\n        work_order:frm.doc.work_order,\n        stock_entry:frm.doc.name,\n        total_qty:frm.doc.fg_completed_qty,\n        chassis:frm.doc.item_to_manufacture,\n        item_name:frm.doc.item_name,\n            \n        },\n    },\n    callback: function(r) {\n                console.log(r);\n\t\t}\n});\n}\n\n\n}\n});"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Script",
+  "dt": "Attendance",
+  "modified": "2021-11-25 17:46:53.608222",
+  "name": "Attendance-Client",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "script": "daffy.ui.form.on('Attendance',\"refresh\",function(frm) {\n\tfrm.add_custom_button(\"PunchInLocation\",function() {\n      //  var lati = frappe.model.get_values().punch_in_latitude;\n      var lati = frm.doc.punch_in_latitude;\n      var long = frm.doc.punch_in_longitude;\n\t  //  var long = frappe.model.get_values().punch_in_longitude;\n\t   // var myWin window.open(\"http://google.com\");\n\t    //msgprint(\" punch in lati: \"+lati+\"long: \"+long);\n\t   // window.location.href = \"http://google.com\";\n\t   if(typeof lati !== 'undefined'|| typeof long !=='undefined'){\n\t     window.location.href = \"https://maps.google.com/?q=\"+lati+\",\"+long;\n\t   }else{\n\t       msgprint(\" co-ordinates  not present  \");\n\t   }\n\t});\n});\n\ndaffy.ui.form.on('Attendance',\"refresh\",function(frm) {\n\tfrm.add_custom_button(\"PunchOutLocation\",function() {\n\t    //var myWin window.open(\"http://google.com\");\n\t    //var lati = sfrappe.model.get_value.()\n\t // var lati = frappe.model.get_values().punch_out_latitude;\n\t // var long = frappe.model.get_values().punch_out_longitude; \n\t    var lati = frm.doc.punch_out_latitude;\n\t    var long = frm.doc.punch_out_longitude;\n\t\t//    msgprint(\" punch out lati: \"+lati+\"long: \"+long);\n\t   // window.location.href = \"http://google.com\";\n\t   \tif(typeof lati !== 'undefined'|| typeof long !=='undefined'){\n\t    window.location.href = \"https://maps.google.com/?q=\"+lati+\",\"+long;\n\t   \t}else{\n\t       msgprint(\" co-ordinates  not present  \");\n\t   }\n\t\t// your code here\n\t\t// var myWin window.open(\"http://google.com\");\n\t});\n});\n\ndaffy.ui.form.on('Attendance',\"refresh\",function(frm) {\n\tfrm.add_custom_button(\"Current Location\",function() {\n\t    //var myWin window.open(\"http://google.com\");\n\t    //var lati = sfrappe.model.get_value.()\n\t // var lati = frappe.model.get_values().punch_out_latitude;\n\t // var long = frappe.model.get_values().punch_out_longitude; \n\t    var lati = frm.doc.current_latitude;\n\t    var long = frm.doc.current_longitude;\n\t\t//    msgprint(\" punch out lati: \"+lati+\"long: \"+long);\n\t   // window.location.href = \"http://google.com\";\n\t   \tif(typeof lati !== 'undefined'|| typeof long !=='undefined'){\n\t    window.location.href = \"https://maps.google.com/?q=\"+lati+\",\"+long;\n\t   \t}else{\n\t       msgprint(\" co-ordinates  not present  \");\n\t   }\n\t\t// your code here\n\t\t// var myWin window.open(\"http://google.com\");\n\t});\n});\n"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Script",
+  "dt": "Leave Application",
+  "modified": "2021-11-25 17:46:24.074909",
+  "name": "Leave Application-Client",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "script": "daffy.ui.form.on('Leave Application',  {\n    refresh: function(frm) {\n        // use the __islocal value of doc,  to check if the doc is saved or not\n       // frm.set_df_property('myfield',  'read_only',  frm.doc.__islocal ? 0 : 1);\n       var state=frm.doc.worlflow_state;\n       if(state==\"Approved\"||state==\"Rejected\"){\n           frm.doc.docstatus=1;\n       }\n    } \n});\n"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Script",
+  "dt": "Expense Claim",
+  "modified": "2021-11-25 17:46:16.243975",
+  "name": "Expense Claim-Client",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "script": "daffy.ui.form.on('Expense Claim',  {\n    refresh: function(frm) {\n        // use the __islocal value of doc,  to check if the doc is saved or not\n       // frm.set_df_property('myfield',  'read_only',  frm.doc.__islocal ? 0 : 1);\n        var state=frm.doc.worlflow_state;\n        if(state==\"Approved\"||state==\"Rejected\"){\n           frm.doc.docstatus=1;\n           frm.doc.status=\"unpaid\";\n       }\n    } \n});\n"
+ }
+]

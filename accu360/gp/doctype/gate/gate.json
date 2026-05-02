@@ -1,0 +1,66 @@
+{
+ "autoname": "field:gate_title",
+ "creation": "2022-05-10 12:10:57.810525",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details_1",
+  "section_break_2",
+  "gate_title",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "gate_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Gate Title",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Gate",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "primary_details_1",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2022-06-08 18:36:29.545125",
+ "modified_by": "Administrator",
+ "module": "GP",
+ "name": "Gate",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "gate_title",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "gate_title",
+ "track_changes": 1
+}

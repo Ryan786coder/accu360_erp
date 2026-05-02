@@ -1,0 +1,46 @@
+[
+ {
+  "amended_from": null,
+  "docstatus": 1,
+  "doctype": "Gate Pass Category",
+  "gate_pass_category": "Visitor Pass",
+  "modified": "2022-05-20 12:03:49.624650",
+  "name": "Visitor Pass",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null
+ },
+ {
+  "amended_from": null,
+  "docstatus": 1,
+  "doctype": "Gate Pass Category",
+  "gate_pass_category": "Vehicle Parking",
+  "modified": "2022-05-20 12:03:46.589012",
+  "name": "Vehicle Parking",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null
+ },
+ {
+  "amended_from": null,
+  "docstatus": 1,
+  "doctype": "Gate Pass Category",
+  "gate_pass_category": "Employee Pass",
+  "modified": "2022-05-20 12:03:42.749427",
+  "name": "Employee Pass",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null
+ },
+ {
+  "amended_from": null,
+  "docstatus": 1,
+  "doctype": "Gate Pass Category",
+  "gate_pass_category": "Item/Asset Movement",
+  "modified": "2022-05-20 12:04:12.089433",
+  "name": "Item/Asset Movement",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null
+ }
+]

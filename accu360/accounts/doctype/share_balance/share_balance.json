@@ -1,0 +1,112 @@
+{
+ "creation": "2018-01-10 13:03:35.544736",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "share_type",
+  "column_break_new_1",
+  "rate",
+  "column_break_4",
+  "no_of_shares",
+  "column_break_new_2",
+  "from_no",
+  "to_no",
+  "amount",
+  "section_break_8",
+  "is_company",
+  "current_state"
+ ],
+ "fields": [
+  {
+   "fieldname": "share_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Share Type",
+   "options": "Share Type",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_no",
+   "fieldtype": "Int",
+   "label": "From No",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Rate",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_of_shares",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No of Shares",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_no",
+   "fieldtype": "Int",
+   "label": "To No",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Amount",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_company",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_state",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Current State",
+   "options": "\nIssued\nPurchased",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_new_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_2",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-07-20 17:58:13.889138",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Share Balance",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

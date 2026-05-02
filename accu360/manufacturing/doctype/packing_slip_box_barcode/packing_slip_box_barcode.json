@@ -1,0 +1,69 @@
+{
+ "creation": "2021-09-22 17:18:24.547013",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "column_break_2",
+  "box_barcode",
+  "column_break_4",
+  "qty",
+  "column_break_6",
+  "scanned"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "box_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Box Barcode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No of Boxes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scanned",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Scanned Boxes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-08-19 16:34:31.978722",
+ "modified_by": "Administrator",
+ "module": "Manufacturing",
+ "name": "Packing Slip Box Barcode",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

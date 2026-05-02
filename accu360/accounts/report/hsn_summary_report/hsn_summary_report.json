@@ -1,0 +1,48 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2023-01-11 17:12:40.470208",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "default": "2022-12-13",
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "mandatory": 1,
+   "wildcard_filter": 0
+  },
+  {
+   "default": "2023-01-13",
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "mandatory": 1,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_dashboard_chart": 0,
+ "is_standard": "Yes",
+ "modified": "2023-01-13 18:28:49.626119",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "HSN Summary Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select \nb.gst_hsn_code as 'HSN:Data:150',\n\"\" as 'Description:Data:100',\nb.uom as 'UQC:Data:100',\nsum(b.qty) as 'Total Quantity:Float:120',\nsum(b.amount)+sum(b.amount)*(b.tax_rate/100) as 'Total Value:Float:120',\nb.tax_rate as 'Rate:Float:100',\nsum(b.amount) as 'Taxable Value:Float:120',\n(case when b.is_inter_state = 1 then sum(b.amount)*(b.tax_rate/100) else 0 end) as 'Integrated Tax Amount:Float:150',\n(case when b.is_inter_state = 0 then sum(b.amount)*((b.tax_rate/2)/100) else 0 end) as 'Central Tax Amount:Float:150',\n(case when b.is_inter_state = 0 then sum(b.amount)*((b.tax_rate/2)/100) else 0 end) as 'State/UT Tax Amount:Float:150'\nfrom `tabSales Invoice` a join `tabSales Invoice Item` b on a.name=b.parent \nwhere a.posting_date >= %(from_date)s and a.posting_date <= %(to_date)s and a.docstatus=1\ngroup by b.gst_hsn_code,b.uom;",
+ "ref_doctype": "Sales Invoice",
+ "report_name": "HSN Summary Report",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  }
+ ]
+}

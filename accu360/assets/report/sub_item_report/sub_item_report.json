@@ -1,0 +1,36 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2022-04-30 17:31:44.880037",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Asset",
+   "mandatory": 1,
+   "options": "Asset",
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2022-04-30 17:49:10.182519",
+ "modified_by": "Administrator",
+ "module": "Assets",
+ "name": "Sub item Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select \n    b.item_name as 'Asset Name:Data:150',\n    a.sub_item as 'Sub Item:Data:150',\n    a.position as 'Position:Data:100',\n    a.maintenance_type as 'Maintenance Type:Data:150',\n    a.repair_description as 'Repair Description:Data:150',\n    a.last_checked as 'Last Checked:Date:100',\n    b.creation as 'Log Created On:Date:150'\nfrom `tabSub Item for Maintenance` a join `tabAsset Maintenance Log` b on a.parent=b.name,\n                (select sub_item,position,max(last_checked) as last_checked\n                     from `tabSub Item for Maintenance`\n                     group by sub_item) max_last_checked\n                  where a.sub_item=max_last_checked.sub_item\n                  and a.last_checked=max_last_checked.last_checked\n                  and b.asset_name=%(asset)s;",
+ "ref_doctype": "Asset",
+ "report_name": "Sub item Report",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ]
+}

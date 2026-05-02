@@ -1,0 +1,159 @@
+{
+ "creation": "2017-02-17 13:07:35.686409",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details_1",
+  "section_break_2",
+  "track_service_level_agreement",
+  "allow_resetting_service_level_agreement",
+  "column_break_7",
+  "close_issue_after_days",
+  "show_latest_forum_posts",
+  "column_break_8",
+  "forum_url",
+  "get_latest_query",
+  "response_key_list",
+  "column_break_10",
+  "post_title_key",
+  "post_description_key",
+  "post_route_key",
+  "post_route_string",
+  "search_apis_sb",
+  "search_apis",
+  "portal_sb",
+  "get_started_sections"
+ ],
+ "fields": [
+  {
+   "default": "7",
+   "description": "Auto close Issue after 7 days",
+   "fieldname": "close_issue_after_days",
+   "fieldtype": "Int",
+   "label": "Close Issue After Days"
+  },
+  {
+   "fieldname": "portal_sb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "get_started_sections",
+   "fieldtype": "Code",
+   "label": "Get Started Sections / Support Portal"
+  },
+  {
+   "default": "0",
+   "fieldname": "show_latest_forum_posts",
+   "fieldtype": "Check",
+   "label": "Show Latest Forum Posts"
+  },
+  {
+   "depends_on": "show_latest_forum_posts",
+   "fieldname": "forum_url",
+   "fieldtype": "Data",
+   "label": "Forum URL"
+  },
+  {
+   "depends_on": "show_latest_forum_posts",
+   "fieldname": "get_latest_query",
+   "fieldtype": "Data",
+   "label": "Get Latest Query"
+  },
+  {
+   "depends_on": "show_latest_forum_posts",
+   "fieldname": "response_key_list",
+   "fieldtype": "Data",
+   "label": "Response Key List"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "show_latest_forum_posts",
+   "fieldname": "post_title_key",
+   "fieldtype": "Data",
+   "label": "Post Title Key"
+  },
+  {
+   "depends_on": "show_latest_forum_posts",
+   "fieldname": "post_description_key",
+   "fieldtype": "Data",
+   "label": "Post Description Key"
+  },
+  {
+   "depends_on": "show_latest_forum_posts",
+   "fieldname": "post_route_key",
+   "fieldtype": "Data",
+   "label": "Post Route Key"
+  },
+  {
+   "depends_on": "show_latest_forum_posts",
+   "fieldname": "post_route_string",
+   "fieldtype": "Data",
+   "label": "Post Route String"
+  },
+  {
+   "fieldname": "search_apis_sb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "search_apis",
+   "fieldtype": "Table",
+   "label": "Search APIs",
+   "options": "Support Search Source"
+  },
+  {
+   "default": "0",
+   "fieldname": "track_service_level_agreement",
+   "fieldtype": "Check",
+   "label": "Track Service Level Agreement"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_resetting_service_level_agreement",
+   "fieldtype": "Check",
+   "label": "Allow Resetting Service Level Agreement"
+  },
+  {
+   "fieldname": "primary_details_1",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "issingle": 1,
+ "modified": "2022-08-12 11:13:33.275596",
+ "modified_by": "Administrator",
+ "module": "Support",
+ "name": "Support Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

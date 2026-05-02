@@ -1,0 +1,72 @@
+{
+ "creation": "2017-11-13 13:42:00.335432",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "mapping_type",
+  "column_break_new_60",
+  "bank_data",
+  "column_break_new_61",
+  "mapped_data_type",
+  "column_break_new_63",
+  "mapped_data"
+ ],
+ "fields": [
+  {
+   "default": "Transaction",
+   "fieldname": "mapping_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Mapping Type",
+   "options": "Transaction",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank_data",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Bank Data",
+   "reqd": 1
+  },
+  {
+   "default": "Account",
+   "fieldname": "mapped_data_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Mapped Data Type",
+   "options": "Account\nCustomer\nSupplier\nAccount"
+  },
+  {
+   "fieldname": "mapped_data",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Mapped Data",
+   "options": "mapped_data_type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_new_60",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_61",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_63",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-07-20 13:35:41.099607",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Bank Statement Transaction Settings Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,169 @@
+{
+ "creation": "2018-01-15 15:36:32.830069",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details_1",
+  "section_break_2",
+  "student",
+  "student_name",
+  "program",
+  "student_batch",
+  "column_break_7",
+  "assessment_group",
+  "academic_term",
+  "academic_year",
+  "letter_head",
+  "column_break_3",
+  "parents_meeting",
+  "parents_attendance",
+  "terms",
+  "column_break_15",
+  "include_all_assessment",
+  "add_letterhead",
+  "show_marks",
+  "section_break_5",
+  "assessment_terms"
+ ],
+ "fields": [
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Read Only",
+   "label": "Student Name"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Program",
+   "options": "Program",
+   "reqd": 1
+  },
+  {
+   "fieldname": "student_batch",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Student Batch Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "include_all_assessment",
+   "fieldtype": "Check",
+   "label": "Include All Assessment Group"
+  },
+  {
+   "default": "0",
+   "fieldname": "show_marks",
+   "fieldtype": "Check",
+   "label": "Show Marks"
+  },
+  {
+   "default": "1",
+   "fieldname": "add_letterhead",
+   "fieldtype": "Check",
+   "label": "Add letterhead"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessment_group",
+   "fieldtype": "Link",
+   "label": "Assessment Group",
+   "options": "Assessment Group",
+   "reqd": 1
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "academic_term",
+   "fieldtype": "Link",
+   "label": "Academic Term",
+   "options": "Academic Term"
+  },
+  {
+   "depends_on": "add_letterhead",
+   "fieldname": "letter_head",
+   "fieldtype": "Link",
+   "label": "Letter Head",
+   "options": "Letter Head"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "parents_meeting",
+   "fieldtype": "Data",
+   "label": "Print Section / Total Parents Teacher Meeting"
+  },
+  {
+   "fieldname": "parents_attendance",
+   "fieldtype": "Data",
+   "label": "Print Section / Attended by Parents"
+  },
+  {
+   "fieldname": "terms",
+   "fieldtype": "Link",
+   "label": "Print Section / Terms",
+   "options": "Terms and Conditions"
+  },
+  {
+   "fieldname": "assessment_terms",
+   "fieldtype": "Text Editor",
+   "label": "Assessment Terms"
+  },
+  {
+   "fieldname": "primary_details_1",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "hide_toolbar": 1,
+ "issingle": 1,
+ "modified": "2022-06-02 18:39:09.057441",
+ "modified_by": "Administrator",
+ "module": "Education",
+ "name": "Student Report Generation Tool",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "restrict_to_domain": "Education",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

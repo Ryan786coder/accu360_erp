@@ -1,0 +1,235 @@
+{
+ "allow_copy": 1,
+ "creation": "2013-05-02 17:53:24",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details_tab",
+  "section_break_2",
+  "default_company",
+  "default_distance_unit",
+  "auto_barcode",
+  "barcode_type",
+  "column_break_2",
+  "current_fiscal_year",
+  "country",
+  "column_break_8",
+  "default_currency",
+  "hide_currency_symbol",
+  "column_break_9",
+  "disable_rounded_total",
+  "disable_in_words",
+  "auto_barcode_configuration_section",
+  "column_break_14",
+  "tcs_settings_tab",
+  "tcs_settings_section",
+  "enable_tcs",
+  "tcs_pan",
+  "column_break_18",
+  "company_tan",
+  "tcs_no_pan",
+  "column_break_19",
+  "last_fy_turnover",
+  "tcs_purchase_account",
+  "column_break_17",
+  "company_pan",
+  "tcs_for_purchase_section"
+ ],
+ "fields": [
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "current_fiscal_year",
+   "fieldtype": "Link",
+   "label": "Current Fiscal Year",
+   "options": "Fiscal Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "default_distance_unit",
+   "fieldtype": "Link",
+   "label": "Default Distance Unit",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "INR",
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "in_list_view": 1,
+   "label": "Default Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "description": "Do not show any symbol like $ etc next to currencies.",
+   "fieldname": "hide_currency_symbol",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Hide Currency Symbol",
+   "options": "\nNo\nYes"
+  },
+  {
+   "default": "0",
+   "description": "If disable, 'Rounded Total' field will not be visible in any transaction",
+   "fieldname": "disable_rounded_total",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Disable Rounded Total"
+  },
+  {
+   "default": "0",
+   "description": "If disable, 'In Words' field will not be visible in any transaction",
+   "fieldname": "disable_in_words",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Disable In Words"
+  },
+  {
+   "fieldname": "auto_barcode_configuration_section",
+   "fieldtype": "Section Break",
+   "label": "Auto Barcode Configuration"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_barcode",
+   "fieldtype": "Check",
+   "label": "Auto Barcode"
+  },
+  {
+   "depends_on": "eval:doc.auto_barcode==1\n",
+   "fieldname": "barcode_type",
+   "fieldtype": "Select",
+   "label": "Barcode Type",
+   "options": "EAN\nUPC-A"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "tcs_settings_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "enable_tcs",
+   "fieldname": "company_tan",
+   "fieldtype": "Data",
+   "label": "Company TAN"
+  },
+  {
+   "depends_on": "enable_tcs",
+   "fieldname": "last_fy_turnover",
+   "fieldtype": "Float",
+   "label": "Last F.Y. Turn Over"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_tcs",
+   "fieldtype": "Check",
+   "label": "Enable TCS"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "enable_tcs",
+   "fieldname": "company_pan",
+   "fieldtype": "Data",
+   "label": "Company PAN"
+  },
+  {
+   "depends_on": "enable_tcs",
+   "fieldname": "tcs_pan",
+   "fieldtype": "Link",
+   "label": "TCS-PAN",
+   "options": "Tax Withholding Category"
+  },
+  {
+   "depends_on": "enable_tcs",
+   "fieldname": "tcs_no_pan",
+   "fieldtype": "Link",
+   "label": "TCS-NO PAN",
+   "options": "Tax Withholding Category"
+  },
+  {
+   "fieldname": "tcs_for_purchase_section",
+   "fieldtype": "Section Break",
+   "label": "TCS For Purchase"
+  },
+  {
+   "fieldname": "tcs_purchase_account",
+   "fieldtype": "Link",
+   "label": "TCS Purchase Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "primary_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "tcs_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "TCS Settings"
+  }
+ ],
+ "icon": "fa fa-cog",
+ "idx": 1,
+ "in_create": 1,
+ "issingle": 1,
+ "modified": "2023-09-06 11:52:20.505733",
+ "modified_by": "Administrator",
+ "module": "Setup",
+ "name": "Global Defaults",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "read_only": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

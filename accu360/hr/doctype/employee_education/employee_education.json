@@ -1,0 +1,106 @@
+{
+ "creation": "2013-02-22 01:27:45",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "qualification",
+  "column_break_new_3",
+  "level",
+  "column_break_new_4",
+  "year_of_passing",
+  "column_break_new_6",
+  "class_per",
+  "section_break_new_1",
+  "school_univ",
+  "column_break_new_13",
+  "maj_opt_subj"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "school_univ",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "School/University",
+   "oldfieldname": "school_univ",
+   "oldfieldtype": "Small Text"
+  },
+  {
+   "columns": 2,
+   "fieldname": "qualification",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Qualification",
+   "oldfieldname": "qualification",
+   "oldfieldtype": "Data"
+  },
+  {
+   "columns": 2,
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Level",
+   "oldfieldname": "level",
+   "oldfieldtype": "Select",
+   "options": "Graduate\nPost Graduate\nUnder Graduate"
+  },
+  {
+   "columns": 1,
+   "fieldname": "year_of_passing",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Year of Passing",
+   "oldfieldname": "year_of_passing",
+   "oldfieldtype": "Int"
+  },
+  {
+   "fieldname": "class_per",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Class / Percentage",
+   "oldfieldname": "class_per",
+   "oldfieldtype": "Data"
+  },
+  {
+   "columns": 1,
+   "fieldname": "maj_opt_subj",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Major/Optional Subjects",
+   "oldfieldname": "maj_opt_subj",
+   "oldfieldtype": "Text"
+  },
+  {
+   "fieldname": "section_break_new_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "column_break_new_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_new_13",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "idx": 1,
+ "istable": 1,
+ "modified": "2022-07-26 18:24:55.953891",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Employee Education",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

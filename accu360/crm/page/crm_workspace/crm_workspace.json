@@ -1,0 +1,25 @@
+{
+ "content": null,
+ "creation": "2022-05-27 12:12:32.191358",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2022-05-27 12:12:36.235005",
+ "modified_by": "Administrator",
+ "module": "CRM",
+ "name": "crm-workspace",
+ "owner": "Administrator",
+ "page_name": "CRM Workspace",
+ "roles": [
+  {
+   "role": "Administrator"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0
+}

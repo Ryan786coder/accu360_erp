@@ -1,0 +1,54 @@
+{
+ "creation": "2021-09-22 12:53:25.319976",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_box_no",
+  "column_break_2",
+  "box_no",
+  "column_break_4",
+  "item_code"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_box_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Box No",
+   "options": "Item Box Master"
+  },
+  {
+   "fieldname": "box_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Box No"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-06-07 13:39:39.895953",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Item Box",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,31 @@
+{
+ "custom_fields": [],
+ "custom_perms": [],
+ "doctype": "Issue",
+ "property_setters": [
+  {
+   "_assign": null,
+   "_comments": null,
+   "_liked_by": null,
+   "_user_tags": null,
+   "creation": "2022-07-02 18:28:56.495998",
+   "default_value": null,
+   "doc_type": "Issue",
+   "docstatus": 0,
+   "doctype_or_field": "DocField",
+   "field_name": "subject_section",
+   "idx": 0,
+   "modified": "2022-07-02 18:28:56.495998",
+   "modified_by": "Administrator",
+   "name": "Issue-subject_section-label",
+   "owner": "Administrator",
+   "parent": null,
+   "parentfield": null,
+   "parenttype": null,
+   "property": "label",
+   "property_type": "Data",
+   "value": ""
+  }
+ ],
+ "sync_on_migrate": 1
+}

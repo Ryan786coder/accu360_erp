@@ -1,0 +1,87 @@
+{
+ "creation": "2022-04-27 11:59:56.368745",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sub_item",
+  "last_checked",
+  "column_break_2",
+  "item_description",
+  "column_break_5",
+  "position",
+  "column_break_9",
+  "maintenance_type",
+  "repair_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "sub_item",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sub Item Code",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "position",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Position",
+   "options": "Asset Position",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_checked",
+   "fieldtype": "Date",
+   "label": "Last checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "maintenance_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Maintenance Type",
+   "options": "\nRepair\nChange"
+  },
+  {
+   "depends_on": "eval:doc.maintenance_type==\"Repair\"",
+   "fieldname": "repair_description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Repair Description"
+  },
+  {
+   "fieldname": "item_description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sub Item Name",
+   "read_only": 1
+  },
+  {
+   "docname_custom": "column_break_new1",
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "docname_custom": "column_break_new_3",
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "docname_custom": "column_break_new_1",
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-08-08 12:53:24.794023",
+ "modified_by": "Administrator",
+ "module": "Assets",
+ "name": "Sub Item for Maintenance",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

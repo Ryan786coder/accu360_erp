@@ -1,0 +1,13 @@
+{
+ "creation": "2022-04-03 16:10:17.693618",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart Source",
+ "idx": 0,
+ "modified": "2022-04-03 16:10:17.693618",
+ "modified_by": "Administrator",
+ "module": "Stock",
+ "name": "Stock Reposrt",
+ "owner": "Administrator",
+ "source_name": "Stock Reposrt",
+ "timeseries": 0
+}

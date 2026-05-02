@@ -1,0 +1,50 @@
+{
+ "autoname": "PTS-.###",
+ "creation": "2021-07-27 17:18:49.243655",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "salary_component",
+  "professional_tax_items"
+ ],
+ "fields": [
+  {
+   "fieldname": "salary_component",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Salary Component",
+   "options": "Salary Component",
+   "reqd": 1
+  },
+  {
+   "fieldname": "professional_tax_items",
+   "fieldtype": "Table",
+   "label": "Professional Tax",
+   "options": "Professional Tax",
+   "reqd": 1
+  }
+ ],
+ "modified": "2022-07-29 12:16:41.324757",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Professional Tax Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

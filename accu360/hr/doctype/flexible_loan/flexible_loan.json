@@ -1,0 +1,99 @@
+{
+ "creation": "2021-08-02 13:37:22.153000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "employee",
+  "employee_name",
+  "loan_id",
+  "loan_amount",
+  "repayment_amount",
+  "interest_amount",
+  "balance_amount",
+  "status",
+  "loan_balance",
+  "principal_amount",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Data",
+   "label": "Posting Date"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name"
+  },
+  {
+   "fieldname": "loan_id",
+   "fieldtype": "Link",
+   "label": "Loan ID",
+   "options": "Loan"
+  },
+  {
+   "fieldname": "loan_amount",
+   "fieldtype": "Float",
+   "label": "Loan Amount"
+  },
+  {
+   "fieldname": "repayment_amount",
+   "fieldtype": "Float",
+   "label": "Repayment Amount"
+  },
+  {
+   "fieldname": "interest_amount",
+   "fieldtype": "Float",
+   "label": "Interest Amount"
+  },
+  {
+   "fieldname": "balance_amount",
+   "fieldtype": "Float",
+   "label": "Balance Amount"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "Status "
+  },
+  {
+   "fieldname": "loan_balance",
+   "fieldtype": "Float",
+   "label": "Balance"
+  },
+  {
+   "fieldname": "principal_amount",
+   "fieldtype": "Float",
+   "label": "Principal Amount"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Flexible Loan",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "istable": 1,
+ "modified": "2021-08-02 13:39:30.337556",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Flexible Loan",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

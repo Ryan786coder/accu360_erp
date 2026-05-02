@@ -1,0 +1,24 @@
+from __future__ import unicode_literals
+
+import daffy
+from accu360.stock.doctype.item.item import DuplicateReorderRows
+
+def execute():
+	if daffy.db.has_column("Item", "re_order_level"):
+		for item in daffy.db.sql("""select name, default_warehouse, re_order_level, re_order_qty
+			from tabItem
+			where ifnull(re_order_level, 0) != 0
+				and ifnull(re_order_qty, 0) != 0""", as_dict=1):
+
+			item_doc = daffy.get_doc("Item", item.name)
+			item_doc.append("reorder_levels", {
+				"warehouse": item.default_warehouse,
+				"warehouse_reorder_level": item.re_order_level,
+				"warehouse_reorder_qty": item.re_order_qty,
+				"material_request_type": "Purchase"
+			})
+
+			try:
+				item_doc.save()
+			except DuplicateReorderRows:
+				pass

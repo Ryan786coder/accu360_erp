@@ -1,0 +1,116 @@
+{
+ "autoname": "field:loan_name",
+ "creation": "2016-12-02 10:41:40.732843",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details_1",
+  "section_break_2",
+  "loan_name",
+  "maximum_loan_amount",
+  "loan_pre_closure_check",
+  "pre_closure_percent",
+  "column_break_3",
+  "rate_of_interest",
+  "column_break_2",
+  "disabled",
+  "section_break_7",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "loan_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Loan Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "maximum_loan_amount",
+   "fieldtype": "Currency",
+   "label": "Maximum Loan Amount",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "rate_of_interest",
+   "fieldtype": "Percent",
+   "label": "Rate of Interest (%) Yearly",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "primary_details_1",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "description": "Enable Pre-Closure charges on Loan.",
+   "fieldname": "loan_pre_closure_check",
+   "fieldtype": "Check",
+   "label": "Loan Pre-Closure Charges"
+  },
+  {
+   "depends_on": "eval: doc.loan_pre_closure_check==1",
+   "description": "Calculated as percentage\nEg. 2% of Loan Amount",
+   "fieldname": "pre_closure_percent",
+   "fieldtype": "Float",
+   "label": "Pre-Closure charge in %",
+   "precision": "2"
+  }
+ ],
+ "modified": "2022-10-18 17:18:23.891310",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Loan Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

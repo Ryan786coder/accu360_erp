@@ -1,0 +1,231 @@
+{
+ "creation": "2017-10-20 07:10:55.903571",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "maintenance_task",
+  "assign_to",
+  "assign_to_name",
+  "periodicity",
+  "column_break_new_1",
+  "maintenance_type",
+  "sub_item",
+  "item_name",
+  "maintenance_status",
+  "column_brea_new_3",
+  "start_date",
+  "end_date",
+  "multiplied_by_1",
+  "opening_meter",
+  "closing_meter",
+  "difference_meter",
+  "current_meter",
+  "column_break_n1",
+  "next_due_date",
+  "last_completion_date",
+  "certificate_required",
+  "notification_periodicity",
+  "notification_start_date",
+  "notification_end_date",
+  "notification_last_pushed",
+  "section_break_9",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "maintenance_task",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Maintenance Task",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "maintenance_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Maintenance Type",
+   "options": "Preventive Maintenance\nCalibration"
+  },
+  {
+   "columns": 1,
+   "fieldname": "maintenance_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Planned\nOverdue\nCancelled",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "depends_on": "eval:doc.periodicity!=\"On Meter Reading\"",
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "periodicity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Periodicity",
+   "options": "\nDays\nWeeks\nMonths\nYears\nOn Meter Reading",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.periodicity!=\"On Meter Reading\"",
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "default": "0",
+   "fieldname": "certificate_required",
+   "fieldtype": "Check",
+   "label": "Certificate Required",
+   "search_index": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "assign_to",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Assign To",
+   "options": "User"
+  },
+  {
+   "fetch_from": "assign_to.full_name",
+   "fieldname": "assign_to_name",
+   "fieldtype": "Read Only",
+   "label": "Assign to Name"
+  },
+  {
+   "depends_on": "eval:doc.periodicity!=\"On Meter Reading\"",
+   "fieldname": "next_due_date",
+   "fieldtype": "Date",
+   "label": "Next Due Date"
+  },
+  {
+   "depends_on": "eval:doc.periodicity!=\"On Meter Reading\"",
+   "fieldname": "last_completion_date",
+   "fieldtype": "Date",
+   "label": "Last Completion Date"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "depends_on": "eval:doc.periodicity==\"On Meter Reading\"",
+   "fieldname": "notification_periodicity",
+   "fieldtype": "Select",
+   "label": "Notification Periodicity",
+   "options": "Hours\nDays\nWeeks\nMonths\nYears"
+  },
+  {
+   "depends_on": "eval:doc.periodicity==\"On Meter Reading\"",
+   "fieldname": "notification_end_date",
+   "fieldtype": "Datetime",
+   "label": "Notification End Date"
+  },
+  {
+   "depends_on": "eval:doc.periodicity==\"On Meter Reading\"",
+   "fieldname": "notification_start_date",
+   "fieldtype": "Datetime",
+   "label": "Notification Start Date"
+  },
+  {
+   "fieldname": "notification_last_pushed",
+   "fieldtype": "Datetime",
+   "label": "Notification Last Pushed",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "depends_on": "eval:doc.periodicity!=\"On Meter Reading\"",
+   "description": "Enter an INT value, \nEg. 2 will be calculated as 2 days or 2 months etc.",
+   "fieldname": "multiplied_by_1",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Multiplied By"
+  },
+  {
+   "columns": 1,
+   "fieldname": "sub_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sub Item",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.periodicity==\"On Meter Reading\"",
+   "fieldname": "opening_meter",
+   "fieldtype": "Float",
+   "label": "Opening Meter",
+   "set_only_once": 1
+  },
+  {
+   "depends_on": "eval:doc.periodicity==\"On Meter Reading\"",
+   "fieldname": "closing_meter",
+   "fieldtype": "Float",
+   "label": "Closing Meter",
+   "set_only_once": 1
+  },
+  {
+   "depends_on": "eval:doc.periodicity==\"On Meter Reading\"",
+   "fieldname": "difference_meter",
+   "fieldtype": "Float",
+   "label": "Difference Meter",
+   "set_only_once": 1
+  },
+  {
+   "depends_on": "eval:doc.periodicity==\"On Meter Reading\"",
+   "fieldname": "current_meter",
+   "fieldtype": "Float",
+   "label": "Last Reading Meter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_new_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_brea_new_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_n1",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-08-08 12:22:51.664723",
+ "modified_by": "Administrator",
+ "module": "Assets",
+ "name": "Asset Maintenance Task",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

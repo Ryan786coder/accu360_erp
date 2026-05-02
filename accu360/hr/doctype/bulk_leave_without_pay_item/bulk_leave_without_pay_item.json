@@ -1,0 +1,41 @@
+{
+ "creation": "2021-12-01 17:34:20.888794",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "emp",
+  "column_break_1",
+  "emp_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "emp",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "emp_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Data"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-07-27 11:29:29.505707",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Bulk Leave Without Pay Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

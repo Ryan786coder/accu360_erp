@@ -1,0 +1,225 @@
+{
+ "allow_copy": 1,
+ "autoname": "naming_series:",
+ "creation": "2016-09-03 14:14:51.788550",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "primary_details_1",
+  "vehicle_section",
+  "naming_series",
+  "license_plate",
+  "model",
+  "make",
+  "employee",
+  "column_break_5",
+  "odometer",
+  "last_odometer",
+  "odometer_difference",
+  "column_break_13",
+  "consumption_type",
+  "consumed_per_hour",
+  "consumed_per_km",
+  "amended_from",
+  "column_break_12",
+  "date",
+  "fuel_qty",
+  "price",
+  "supplier",
+  "invoice",
+  "internal_delivery_trip_ref",
+  "service_details",
+  "service_detail"
+ ],
+ "fields": [
+  {
+   "fieldname": "vehicle_section",
+   "fieldtype": "Section Break",
+   "options": "fa fa-user"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "HR-VLOG-.YYYY.-",
+   "print_hide": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "license_plate",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "License Plate",
+   "options": "Vehicle",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "license_plate.employee",
+   "fetch_if_empty": 1,
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "license_plate.model",
+   "fieldname": "model",
+   "fieldtype": "Read Only",
+   "label": "Model"
+  },
+  {
+   "fetch_from": "license_plate.make",
+   "fieldname": "make",
+   "fieldtype": "Read Only",
+   "label": "Make"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "odometer",
+   "fieldtype": "Float",
+   "label": "Current Odometer value ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fuel_qty",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Fuel Qty"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Fuel Price"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "invoice",
+   "fieldtype": "Data",
+   "label": "Invoice Ref",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "service_details",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Service Details"
+  },
+  {
+   "fieldname": "service_detail",
+   "fieldtype": "Table",
+   "label": "Service Detail",
+   "options": "Vehicle Service"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Vehicle Log",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_odometer",
+   "fieldtype": "Float",
+   "label": "last Odometer Value ",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "odometer_difference",
+   "fieldtype": "Float",
+   "label": "Odometer Difference",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.consumption_type==\"Hour\"",
+   "fieldname": "consumed_per_hour",
+   "fieldtype": "Float",
+   "label": "Consumed Per Hour",
+   "precision": "3"
+  },
+  {
+   "depends_on": "eval:doc.consumption_type==\"Km\"",
+   "fieldname": "consumed_per_km",
+   "fieldtype": "Float",
+   "label": "Consumed Per KM",
+   "precision": "3"
+  },
+  {
+   "fieldname": "primary_details_1",
+   "fieldtype": "Tab Break",
+   "label": "Primary Details"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "internal_delivery_trip_ref",
+   "fieldtype": "Link",
+   "label": "Internal Delivery Trip Ref",
+   "options": "Internal Delivery Trip",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consumption_type",
+   "fieldtype": "Data",
+   "label": "Consumption Type",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2022-10-22 18:31:42.361250",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Vehicle Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

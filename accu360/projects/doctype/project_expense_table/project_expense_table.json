@@ -1,0 +1,42 @@
+{
+ "creation": "2021-07-26 21:02:15.473134",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project_expense",
+  "column_break_new_1",
+  "account"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_expense",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project Expense",
+   "options": "Project Expense"
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Accounts",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_new_1",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "istable": 1,
+ "modified": "2022-08-04 12:08:54.616086",
+ "modified_by": "Administrator",
+ "module": "Projects",
+ "name": "Project Expense Table",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

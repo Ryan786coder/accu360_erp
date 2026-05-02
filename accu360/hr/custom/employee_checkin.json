@@ -1,0 +1,31 @@
+{
+ "custom_fields": [],
+ "custom_perms": [],
+ "doctype": "Employee Checkin",
+ "property_setters": [
+  {
+   "_assign": null,
+   "_comments": null,
+   "_liked_by": null,
+   "_user_tags": null,
+   "creation": "2022-12-03 13:18:23.203080",
+   "default_value": null,
+   "doc_type": "Employee Checkin",
+   "docstatus": 0,
+   "doctype_or_field": "DocField",
+   "field_name": "time",
+   "idx": 0,
+   "modified": "2022-12-03 13:18:23.203080",
+   "modified_by": "Administrator",
+   "name": "Employee Checkin-time-read_only",
+   "owner": "Administrator",
+   "parent": null,
+   "parentfield": null,
+   "parenttype": null,
+   "property": "read_only",
+   "property_type": "Check",
+   "value": "1"
+  }
+ ],
+ "sync_on_migrate": 1
+}

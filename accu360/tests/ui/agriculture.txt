@@ -1,0 +1,7 @@
+accu360/agriculture/doctype/land_unit/test_land_unit.js
+accu360/agriculture/doctype/fertilizer/test_fertilizer.js
+accu360/agriculture/doctype/water_analysis/test_water_analysis.js
+accu360/agriculture/doctype/disease/test_disease.js
+accu360/agriculture/doctype/soil_texture/test_soil_texture.js
+accu360/agriculture/doctype/crop/test_crop.js
+accu360/agriculture/doctype/crop_cycle/test_crop_cycle.js
